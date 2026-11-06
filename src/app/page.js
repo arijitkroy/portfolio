@@ -11,7 +11,7 @@ import Achievements from "./components/Achievements";
 
 export default function Home() {
   return (
-    <main className="bg-black text-white min-h-screen overflow-x-hidden relative">
+    <main className="bg-transparent text-white min-h-screen overflow-x-hidden relative">
       <ParticleBackground />
       <Cursor />
       <Navbar />

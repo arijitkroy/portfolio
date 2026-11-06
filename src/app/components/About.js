@@ -18,7 +18,8 @@ const tabData = {
     { title: "2019–21", desc: "CBSE Class 10 at Aditya Academy Secondary, Dum Dum" }
   ],
   experience: [
-    { title: "36hr Offline Hackathon", desc: "Diversion-2k25 hosted at IEM Gurukul Campus" }
+    { title: "36hr Offline Hackathon", desc: "Diversion-2k25 hosted at IEM Gurukul Campus" },
+    { title: "VANET Lab", desc: "Research Intern at VANET Lab at IIT Jodhpur"}
   ]
 }
 
