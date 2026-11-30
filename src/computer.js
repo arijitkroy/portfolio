@@ -162,6 +162,8 @@ function buildComputer() {
     keys = material('#e7dfc9')
   const accent = material('#b8d773'),
     mod = material('#aba591')
+  const display = new THREE.MeshBasicMaterial({ map: screenTexture() })
+  const indicator = material('#494b40')
   function addMesh(geometry, mat, x, y, z, tilt = 0) {
     geometry.rotateX(tilt)
     geometry.translate(x, y, z)
@@ -193,7 +195,7 @@ function buildComputer() {
     1.98,
     1.27,
     0.055,
-    new THREE.MeshBasicMaterial({ map: screenTexture() }),
+    display,
     0.028,
   )
   // Recessed louvers, floppy slot, buttons, and an inset asset plate.
@@ -206,7 +208,7 @@ function buildComputer() {
   box(0.52, 0.51, 0.997, 1.19, 0.175, 0.033, trim, 0.017)
   box(0.52, 0.538, 1.02, 1.07, 0.059, 0.024, slot)
   box(0.8, 0.414, 1.03, 0.28, 0.052, 0.054, mod)
-  box(-0.28, 0.46, 1.01, 0.064, 0.041, 0.02, accent)
+  box(-0.28, 0.46, 1.01, 0.064, 0.041, 0.02, indicator)
   const plate = texture(240, 65, (ctx) => {
     ctx.fillStyle = '#44463a'
     ctx.fillRect(0, 0, 240, 65)
@@ -295,7 +297,7 @@ function buildComputer() {
     model.add(new THREE.Mesh(geometry, mat))
     shapes.forEach((shape) => shape.dispose())
   }
-  return model
+  return { model, indicator }
 }
 
 export function mountComputer(viewer, links, onLoss, enterMonitor) {
@@ -316,7 +318,15 @@ export function mountComputer(viewer, links, onLoss, enterMonitor) {
   const rim = new THREE.DirectionalLight('#dce6c1', 1.2)
   rim.position.set(2, 4, -4)
   scene.add(key, rim)
-  const model = buildComputer()
+  const { model, indicator } = buildComputer()
+  const unlitIndicator = indicator.color.clone()
+  const litIndicator = new THREE.Color('#b8d773')
+  const darkGlass = new THREE.Mesh(
+    new RoundedBoxGeometry(1.98, 1.27, .012, 2, .006),
+    new THREE.MeshBasicMaterial({ color: '#151a15', transparent: true, depthWrite: false }),
+  )
+  darkGlass.position.set(0, 1.75, .966)
+  model.add(darkGlass)
   const desktop = buildDesktop(links)
   const { disk, casing } = buildFloppy()
   model.add(desktop, disk)
@@ -386,9 +396,8 @@ export function mountComputer(viewer, links, onLoss, enterMonitor) {
   observer.observe(object)
   object.setAttribute(
     'aria-label',
-    'Enter the retro computer. Drag or use the arrow keys to rotate. Press Home to reset.',
+    'Wake the retro computer and enter the desktop. Use the arrow keys to rotate or Home to reset.',
   )
-  viewer.querySelector('figcaption').lastChild.textContent = ' Interactive 3D'
   viewer.querySelector('.viewer-foot').hidden = false
   function highlight(link) {
     if (activeLink === link) return
@@ -417,6 +426,7 @@ export function mountComputer(viewer, links, onLoss, enterMonitor) {
   }
 
   function insertDisk(link) {
+    if (darkGlass.material.opacity === 1) return
     cancelAnimationFrame(animation)
     highlight(link)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -593,6 +603,9 @@ export function mountComputer(viewer, links, onLoss, enterMonitor) {
         canvas: renderer.domElement,
         projectScreen(alignment, width, height) {
           if (alignment !== lastAlignment && !signal.aborted) {
+            // Use the camera timeline for power as well, including reversals.
+            darkGlass.material.opacity = 1 - alignment
+            indicator.color.lerpColors(unlitIndicator, litIndicator, alignment)
             yaw = fromYaw - turn * alignment
             pitch = fromPitch * (1 - alignment)
             render()
@@ -619,6 +632,8 @@ export function mountComputer(viewer, links, onLoss, enterMonitor) {
           }
         },
         restore() {
+          darkGlass.material.opacity = 1
+          indicator.color.copy(unlitIndicator)
           yaw = fromYaw
           pitch = fromPitch
           if (!signal.aborted) render()

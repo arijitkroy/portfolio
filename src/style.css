@@ -291,7 +291,7 @@ h1 {
 .light {
   width: 6px;
   height: 6px;
-  background: var(--lime);
+  background: #797d72;
   border-radius: 50%;
 }
 .object {

@@ -45,25 +45,24 @@ const viewer = document.querySelector('.viewer')
 const pc = viewer.querySelector('.object')
 let computer
 const enterMonitor = setupMonitor(links, () => computer)
-function openDesktop() {
-  enterMonitor('desktop')
-}
+
+// The unlit poster can launch the desktop while WebGL is loading or unavailable.
+pc.onclick = () => enterMonitor()
+pc.disabled = false
 
 function showPoster() {
   computer = null
   viewer.querySelector('canvas')?.remove()
   viewer.querySelector('.poster').style.display = 'block'
-  viewer.querySelector('figcaption').lastChild.textContent = ' Retro desktop'
-  viewer.querySelector('.viewer-hint').textContent = 'Click to enter'
+  viewer.querySelector('.viewer-hint').textContent = 'Click to wake'
   viewer.querySelector('.reset').hidden = true
   viewer.querySelector('.viewer-foot').hidden = false
-  pc.setAttribute('aria-label', 'Enter the retro computer')
-  pc.disabled = false
-  pc.onclick = openDesktop
+  pc.setAttribute('aria-label', 'Wake the retro computer and enter the desktop')
+  pc.onclick = () => enterMonitor()
 }
 import('./computer.js')
   .then(({ mountComputer }) => {
     computer = mountComputer(viewer, links, showPoster, enterMonitor)
-    pc.disabled = false
+    pc.onclick = null
   })
   .catch(showPoster)
