@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111211" />
+    <meta
+      name="description"
+      content="Explore the projects, creative experiments, and computer science background of Arijit Kumar Roy."
+    />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Arijit Kumar Roy — Developer Portfolio</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap header-inner">
+        <a class="brand" href="#home" aria-label="Arijit Roy, home"
+          ><img src="/mark.svg" width="33" height="33" alt="" /><span
+            >Arijit K Roy<span class="lime">.</span></span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a><a href="#about">About</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <a class="resume" href="/assets/Arijit-Kumar-Roy-CV.pdf" download
+          ><i data-lucide="download"></i> Résumé</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section id="home" class="hero">
+        <div class="wrap hero-inner">
+          <div class="intro">
+            <p class="eyebrow"><span class="line"></span> Hello, world</p>
+            <h1>Arijit<br />Kumar Roy<span class="lime">.</span></h1>
+            <p class="role">Developer &amp; creative coder</p>
+            <p class="summary">
+              I build for the web, experiment with machine learning,<br
+                class="wide"
+              />
+              and bring ideas to life in 3D.
+            </p>
+            <p class="disk-prompt" id="disk-prompt">Pick a disk to explore</p>
+            <div
+              class="disk-rack"
+              role="navigation"
+              aria-labelledby="disk-prompt"
+            >
+              <a class="disk-link" href="#work" style="--disk: #a7d679">
+                <span class="disk-shape" aria-hidden="true"
+                  ><span class="shutter"></span
+                  ><span class="disk-paper"><i data-lucide="folder"></i></span
+                ></span>
+                <span>Work</span>
+              </a>
+              <a class="disk-link" href="#repositories" style="--disk: #94b6a2">
+                <span class="disk-shape" aria-hidden="true"
+                  ><span class="shutter"></span
+                  ><span class="disk-paper"><i data-lucide="git-fork"></i></span
+                ></span>
+                <span>Repositories</span>
+              </a>
+              <a class="disk-link" href="#about" style="--disk: #b699d4">
+                <span class="disk-shape" aria-hidden="true"
+                  ><span class="shutter"></span
+                  ><span class="disk-paper"
+                    ><i data-lucide="user-round"></i></span
+                ></span>
+                <span>About</span>
+              </a>
+              <a class="disk-link" href="#services" style="--disk: #e19e99">
+                <span class="disk-shape" aria-hidden="true"
+                  ><span class="shutter"></span
+                  ><span class="disk-paper"><i data-lucide="wrench"></i></span
+                ></span>
+                <span>Services</span>
+              </a>
+              <a class="disk-link" href="#achievements" style="--disk: #eab877">
+                <span class="disk-shape" aria-hidden="true"
+                  ><span class="shutter"></span
+                  ><span class="disk-paper"><i data-lucide="award"></i></span
+                ></span>
+                <span>Achievements</span>
+              </a>
+              <a class="disk-link" href="#contact" style="--disk: #7fb5cd">
+                <span class="disk-shape" aria-hidden="true"
+                  ><span class="shutter"></span
+                  ><span class="disk-paper"><i data-lucide="mail"></i></span
+                ></span>
+                <span>Contact</span>
+              </a>
+            </div>
+          </div>
+          <figure class="viewer" aria-label="Interactive retro computer model">
+            <div class="viewport-grid"></div>
+            <div class="registration" aria-hidden="true">
+              <b></b><b></b><b></b><b></b>
+            </div>
+            <figcaption><span class="light"></span> Retro desktop</figcaption>
+            <button
+              type="button"
+              class="object"
+              aria-label="Enter the retro computer"
+              aria-haspopup="dialog"
+              disabled
+            >
+              <img
+                class="poster"
+                src="/assets/desktop.webp"
+                alt="A cream retro computer with a green pixel smile on its screen"
+              />
+            </button>
+            <div class="viewer-foot" hidden>
+              <span class="viewer-hint"
+                ><i data-lucide="rotate-3d"></i> Click to enter &middot; Drag to
+                rotate</span
+              ><button
+                class="reset"
+                type="button"
+                title="Reset view"
+                aria-label="Reset model view"
+              >
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+            </div>
+          </figure>
+        </div>
+      </section>
+      <section id="work" class="work wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="line"></span> Project archive</p>
+            <h2>Selected work<span class="lime">.</span></h2>
+          </div>
+          <a
+            class="text-link"
+            href="https://github.com/arijitkroy?tab=repositories"
+            target="_blank"
+            rel="noreferrer"
+            >View GitHub <i data-lucide="external-link"></i
+          ></a>
+        </div>
+        <div class="projects">
+          <a
+            class="project"
+            href="https://github.com/arijitkroy/VeriTrust-AI"
+            target="_blank"
+            rel="noreferrer"
+            ><div class="art green">
+              <img
+                src="/assets/veritrust.webp"
+                alt="A green fingerprint traced by a scanning line"
+              /><span class="tag">Media forensics</span>
+            </div>
+            <div class="project-copy">
+              <h3>VeriTrust AI <i data-lucide="external-link"></i></h3>
+              <p>
+                Analyze images and audio for signs of deepfakes, and inspect
+                documents for traces of tampering.
+              </p>
+            </div></a
+          >
+          <a
+            class="project"
+            href="https://github.com/arijitkroy/Cuda-Image-Upscaler"
+            target="_blank"
+            rel="noreferrer"
+            ><div class="art purple">
+              <img
+                src="/assets/cuda-upscaler.webp"
+                alt="A violet image tile split into pixelated and smooth halves"
+              /><span class="tag">GPU computing</span>
+            </div>
+            <div class="project-copy">
+              <h3>CUDA Image Upscaler <i data-lucide="external-link"></i></h3>
+              <p>
+                Enlarge images on an NVIDIA GPU using CUDA interpolation or
+                Real-ESRGAN for 4&times; upscaling.
+              </p>
+            </div></a
+          >
+          <a
+            class="project"
+            href="https://github.com/arijitkroy/ir_learner"
+            target="_blank"
+            rel="noreferrer"
+            ><div class="art orange">
+              <img
+                src="/assets/ir-learner.webp"
+                alt="An infrared remote sending an orange signal"
+              /><span class="tag">Embedded systems</span>
+            </div>
+            <div class="project-copy">
+              <h3>IR Learner <i data-lucide="external-link"></i></h3>
+              <p>
+                Capture, organize, and replay infrared remote commands from a
+                browser using an Arduino UNO R4 WiFi.
+              </p>
+            </div></a
+          >
+        </div>
+      </section>
+      <section id="repositories" class="repository-section wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="line"></span> GitHub</p>
+            <h2>Latest repositories<span class="lime">.</span></h2>
+          </div>
+          <a
+            class="text-link"
+            href="https://github.com/arijitkroy?tab=repositories"
+            target="_blank"
+            rel="noreferrer"
+            >All repositories <i data-lucide="external-link"></i
+          ></a>
+        </div>
+        <div class="repo-list" aria-label="Latest public repositories"></div>
+        <div class="feed-state">
+          <p role="status" id="feed-status"></p>
+          <button type="button" id="retry-feed" hidden>Try again</button>
+        </div>
+        <noscript>Visit GitHub to see the latest repositories.</noscript>
+      </section>
+      <section id="about" class="about">
+        <div class="wrap about-grid">
+          <div class="about-profile">
+            <p class="eyebrow"><span class="line"></span> About me</p>
+            <h2>Behind the code<span class="lime">.</span></h2>
+            <p>
+              I'm Arijit, a computer science student in India. My work ranges
+              from React interfaces and Python experiments to modelling and
+              shading in Blender.
+            </p>
+            <img
+              class="portrait"
+              src="/assets/arijit-roy.jpeg"
+              alt="Arijit Kumar Roy"
+              loading="lazy"
+            />
+          </div>
+          <div class="details">
+            <details open>
+              <summary>Skills<i data-lucide="plus"></i></summary>
+              <p>
+                Python · Java · React · Next.js · Node.js · Express · MongoDB ·
+                Firebase · Blender
+              </p>
+            </details>
+            <details>
+              <summary>Education<i data-lucide="plus"></i></summary>
+              <h3>B.Tech in Computer Science and Engineering</h3>
+              <p>MCKV Institute of Engineering, Liluah, Howrah · 2023–2027</p>
+              <p>
+                CBSE Class 12 at Aditya Academy Secondary, Barasat &middot;
+                2021&ndash;2023
+              </p>
+              <p>
+                CBSE Class 10 at Aditya Academy Secondary, Dum Dum &middot;
+                2019&ndash;2021
+              </p>
+            </details>
+            <details>
+              <summary>Experience<i data-lucide="plus"></i></summary>
+              <h3>Research intern</h3>
+              <p>VANET Lab, IIT Jodhpur</p>
+              <h3>Diversion 2k25</h3>
+              <p>36-hour in-person hackathon at IEM Gurukul Campus.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="wrap services" id="services">
+        <p class="eyebrow"><span class="line"></span> Services</p>
+        <h2>What I do<span class="lime">.</span></h2>
+        <div class="service-list">
+          <article>
+            <i data-lucide="panels-top-left"></i>
+            <div>
+              <h3>Web design</h3>
+              <p>Interactive websites built with Next.js and Tailwind CSS.</p>
+            </div>
+          </article>
+          <article>
+            <i data-lucide="paintbrush"></i>
+            <div>
+              <h3>Photo editing</h3>
+              <p>Image edits and retouching in ibis Paint.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="achievements" class="achievements">
+        <div class="wrap">
+          <p class="eyebrow"><span class="line"></span> Certifications</p>
+          <h2>Achievements<span class="lime">.</span></h2>
+          <p>Top 5% in two NPTEL courses.</p>
+          <div class="certificates">
+            <a
+              href="https://nptel.ac.in/noc/E_Certificate/NPTEL24CS43S95970009730411380"
+              target="_blank"
+              rel="noreferrer"
+              >Programming in Java · May 2024</a
+            ><a
+              href="https://nptel.ac.in/noc/E_Certificate/NPTEL24CS115S75230022103935978"
+              target="_blank"
+              rel="noreferrer"
+              >Introduction to Internet of Things · Nov 2024</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="wrap contact">
+        <p class="eyebrow"><span class="line"></span> Contact</p>
+        <h2>Get in touch<span class="lime">.</span></h2>
+        <a class="email" href="mailto:arijitkroy16@gmail.com"
+          >arijitkroy16@gmail.com</a
+        >
+        <div class="socials">
+          <a href="https://github.com/arijitkroy">GitHub</a
+          ><a href="https://www.linkedin.com/in/arijitkumarroy/">LinkedIn</a
+          ><a href="https://www.instagram.com/arijit_k_r0y/">Instagram</a
+          ><a href="https://www.youtube.com/channel/UCyv1kJjLdJ7pak9jBtLSXoQ"
+            >YouTube</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© Arijit Kumar Roy</span><a href="#home">Back to top</a>
+      </div>
+    </footer>
+    <dialog class="monitor" aria-labelledby="system-name">
+      <div class="crt-case">
+        <div class="crt-glass">
+          <div class="crt-toolbar">
+            <strong id="system-name"
+              ><img src="/mark.svg" width="24" height="24" alt="" />
+              AKR-OS</strong
+            >
+            <div class="crt-actions">
+              <a
+                class="crt-resume"
+                href="/assets/Arijit-Kumar-Roy-CV.pdf"
+                download
+                ><i data-lucide="download"></i> R&eacute;sum&eacute;</a
+              >
+              <button type="button" class="crt-exit">Exit monitor</button>
+            </div>
+          </div>
+          <div class="crt-location">
+            <span aria-hidden="true">A:&bsol;</span>
+            <select aria-label="Open portfolio section">
+              <option value="desktop">Desktop</option>
+            </select>
+          </div>
+          <div class="crt-scroll"></div>
+        </div>
+        <div class="crt-base" aria-hidden="true">
+          <span>AKR / 01</span><i></i>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
