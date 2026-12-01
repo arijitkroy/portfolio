@@ -207,22 +207,44 @@
         <div class="section-head">
           <div>
             <p class="eyebrow"><span class="line"></span> GitHub</p>
-            <h2>Latest repositories<span class="lime">.</span></h2>
+            <h2>Repository catalogue<span class="lime">.</span></h2>
           </div>
           <a
             class="text-link"
             href="https://github.com/arijitkroy?tab=repositories"
             target="_blank"
             rel="noreferrer"
-            >All repositories <i data-lucide="external-link"></i
+            >View on GitHub <i data-lucide="external-link"></i
           ></a>
         </div>
-        <div class="repo-list" aria-label="Latest public repositories"></div>
+        <div class="repo-filters" hidden>
+          <label class="repo-filter">
+            Origin
+            <select id="repo-kind">
+              <option value="all">All repositories</option>
+              <option value="originals">Originals</option>
+              <option value="forks">Forks</option>
+            </select>
+          </label>
+          <label class="repo-filter">
+            Language
+            <select id="repo-language">
+              <option value="">All languages</option>
+            </select>
+          </label>
+          <label class="repo-filter">
+            Work type
+            <select id="repo-work-type">
+              <option value="">All work types</option>
+            </select>
+          </label>
+        </div>
         <div class="feed-state">
           <p role="status" id="feed-status"></p>
           <button type="button" id="retry-feed" hidden>Try again</button>
         </div>
-        <noscript>Visit GitHub to see the latest repositories.</noscript>
+        <div class="repo-catalogue"></div>
+        <noscript>Visit GitHub to browse all public repositories.</noscript>
       </section>
       <section id="about" class="about">
         <div class="wrap about-grid">

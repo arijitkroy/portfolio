@@ -11,10 +11,16 @@
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@vercel/blob": "^2.9.0",
     "lucide": "^1.84.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "vite": "^8.4.0"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "4.6.6"
+    }
   }
 }

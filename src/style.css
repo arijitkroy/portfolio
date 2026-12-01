@@ -850,6 +850,29 @@ footer {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
+.repo-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.repo-filter {
+  font: .88rem var(--mono);
+  color: var(--muted);
+}
+.repo-filter select {
+  margin-left: 8px;
+  padding: 7px 9px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.repo-group { margin-top: 26px; }
+.repo-group > h3 { margin: 0 0 12px; font-size: 1.25rem; }
+.repo-group small { margin-left: 10px; font: .8rem var(--mono); color: var(--muted); }
+.repository-section .feed-state { margin-top: 10px; }
+.repo-card h4 { margin: 0; }
 .repo-card,
 .service-list article,
 .certificates a {
@@ -869,7 +892,7 @@ footer {
 .certificates a:hover {
   border-color: #8ca965;
 }
-.repo-card h3,
+.repo-card h4,
 .service-list h3 {
   font-weight: 540;
   font-size: 1.14rem;
