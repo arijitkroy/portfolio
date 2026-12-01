@@ -12,6 +12,18 @@ export default defineConfig(({ mode }) => {
     server.middlewares.use('/api/repositories', handle)
   }
   return {
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: 'three-core', test: /[/\\]three[/\\]build[/\\]three\.core\.js$/ },
+              { name: 'three-renderer', test: /[/\\]three[/\\]build[/\\]three\.module\.js$/ },
+            ],
+          },
+        },
+      },
+    },
     plugins: [
       {
         name: 'local-repository-catalogue',

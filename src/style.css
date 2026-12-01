@@ -892,7 +892,7 @@ footer {
   border-color: #8ca965;
 }
 .repo-card h4,
-.certificates h3,
+.certificates :is(h3, h4),
 .service-list h3 {
   font-weight: 540;
   font-size: 1.14rem;
@@ -953,16 +953,15 @@ footer {
   margin-top: 6px;
 }
 .certifications-heading {
-  margin: 28px 0 12px;
+  margin-top: 28px;
 }
-.credential-list {
-  padding-left: 1.25rem;
-  line-height: 1.6;
+.certifications-heading + .certificates {
+  margin-top: 12px;
 }
-.credential-list li + li {
-  margin-top: 6px;
+.certificates h4 {
+  margin: 0;
 }
-.credential-list a {
+.certificates a {
   color: var(--lime);
   text-decoration: underline;
   text-underline-offset: 3px;
