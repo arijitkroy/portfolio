@@ -875,7 +875,7 @@ footer {
 .repo-card h4 { margin: 0; }
 .repo-card,
 .service-list article,
-.certificates a {
+.certificates article {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 19px;
@@ -888,16 +888,17 @@ footer {
   gap: 10px;
   overflow-wrap: anywhere;
 }
-.repo-card:hover,
-.certificates a:hover {
+.repo-card:hover {
   border-color: #8ca965;
 }
 .repo-card h4,
+.certificates h3,
 .service-list h3 {
   font-weight: 540;
   font-size: 1.14rem;
 }
 .repo-card p,
+.certificates p,
 .service-list p,
 .achievements .wrap > p:not(.eyebrow),
 .feed-state {
@@ -947,6 +948,24 @@ footer {
 }
 .service-list p {
   margin-top: 4px;
+}
+.certificates p {
+  margin-top: 6px;
+}
+.certifications-heading {
+  margin: 28px 0 12px;
+}
+.credential-list {
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+.credential-list li + li {
+  margin-top: 6px;
+}
+.credential-list a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .achievements {
   background: #151614;

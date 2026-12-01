@@ -263,7 +263,7 @@
 .crt-scroll .disk-shape {
   transform: none;
 }
-.crt-scroll :is(.repo-card, .service-list article, .certificates a) {
+.crt-scroll :is(.repo-card, .service-list article, .certificates article) {
   background: #213825;
   color: var(--ink);
   border-color: var(--border);
