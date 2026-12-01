@@ -30,4 +30,4 @@ Import the repository into Vercel and select the directory containing package.js
 
 ## Updating the portfolio
 
-Edit index.html for the biography, projects, contact links, and education. Replace the Resume in public/assets/Arijit-Kumar-Roy-CV.pdf. The original portfolio is at https://github.com/arijitkroy/portfolio.
+Edit index.html for the biography, projects, contact links, and education. Replace the Resume in public/assets/Arijit-Kumar-Roy-CV.pdf.
